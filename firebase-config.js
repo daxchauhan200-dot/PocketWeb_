@@ -1,0 +1,118 @@
+/* ==========================================================================
+   PocketWeb — Centralized Firebase & Business Configuration
+   (Shared by index.html and admin-pw-control-7x9k.html)
+   ========================================================================== */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCqQiqSbOz2T7XKVP0ciay464mGBlhPhuQ",
+  authDomain: "pocketweb-billing-software.firebaseapp.com",
+  projectId: "pocketweb-billing-software",
+  storageBucket: "pocketweb-billing-software.firebasestorage.app",
+  messagingSenderId: "41225497097",
+  appId: "1:41225497097:web:638935da85b92fda88a6d8",
+  measurementId: "G-4LVMNQHDS8"
+};
+
+let pwApp = null;
+let pwAuth = null;
+let pwDb = null;
+
+try {
+  if (typeof firebase !== "undefined") {
+    pwApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+    pwAuth = firebase.auth();
+    pwDb = firebase.firestore();
+  }
+} catch (err) {
+  console.warn("Firebase init notice:", err.message);
+}
+
+const POCKETWEB_CONFIG = {
+  brandName: "PocketWeb",
+  tagline: "Custom Web Solutions",
+  founderName: "Dax Chauhan",
+  founderRole: "Founder & Lead Web Architect",
+  whatsappPrimary: "918980370599",
+  phones: ["8980370599", "9033002275", "8140585895"],
+  email: "daxchauhan200@gmail.com",
+  websiteUrl: "https://daxchauhan200-dot.github.io/PocketWeb/",
+  adminEmails: ["daxchauhan200@gmail.com"]
+};
+
+const DEFAULT_PROJECTS = [
+  {
+    id: "rk-enterprise",
+    title: "RK Enterprise",
+    category: "Business Sites",
+    tag: "Corporate & Catalog",
+    description: "મોડર્ન બિઝનેસ વેબસાઈટ અને પ્રોડક્ટ કેટલોગ કે જે મોબાઈલ અને ડેસ્કટોપ બંને પર ઝડપી અને આકર્ષક દેખાય છે.",
+    impact: "ગ્રાહકો હવે સીધા WhatsApp પરથી પ્રોડક્ટની પૂછપરછ કરી શકે છે અને બ્રાન્ડ વિશ્વસનીયતા વધી છે.",
+    liveUrl: "https://daxchauhan200-dot.github.io/RK-enterprise-/",
+    views: 184,
+    likes: 42,
+    theme: "linear-gradient(135deg, #0ea5e9 0%, #312e81 100%)"
+  },
+  {
+    id: "shree-shiv-shakti",
+    title: "શ્રી શિવ શક્તિ જ્વેલરી",
+    category: "E-commerce",
+    tag: "Jewelry Storefront",
+    description: "બ્રાસ, સિલ્વર અને ઈમિટેશન જ્વેલરી મેન્યુફેક્ચરિંગ અને હોલસેલ વેચાણ માટે પ્રીમિયમ ડિજિટલ શોરૂમ.",
+    impact: "ડિજિટલ કેટલોગ અને WhatsApp ઓર્ડર લિંકથી બહારગામના ગ્રાહકોને ડિઝાઇન બતાવવું સરળ બન્યું.",
+    liveUrl: "",
+    views: 256,
+    likes: 68,
+    theme: "linear-gradient(135deg, #7c3aed 0%, #1e1b4b 100%)"
+  },
+  {
+    id: "jay-balvi-fashion",
+    title: "Jay Balvi Fashion",
+    category: "E-commerce",
+    tag: "Fashion & Retail",
+    description: "ફેશન અને રિટેલ બિઝનેસ માટે ક્લીન, મોબાઈલ-ફર્સ્ટ પ્રોડક્ટ ડિસ્પ્લે અને સીધું ઓર્ડર ઇન્ટિગ્રેશન.",
+    impact: "સોશિયલ મીડિયા પરથી આવતા ગ્રાહકો હવે એક જ ક્લિકમાં ઓર્ડર અને ઈન્ક્વાયરી મોકલી શકે છે.",
+    liveUrl: "",
+    views: 149,
+    likes: 37,
+    theme: "linear-gradient(135deg, #4f46e5 0%, #0f172a 100%)"
+  },
+  {
+    id: "pocketweb-billing",
+    title: "PocketWeb Billing Software",
+    category: "Tools / Billing",
+    tag: "Firebase Web App",
+    description: "ગુજરાતી ઈન્ટરફેસ સાથેનું સ્માર્ટ બિલિંગ, ક્લાયન્ટ લેજર, બેલેન્સ ટ્રેકિંગ અને CSV એક્સપોર્ટ વેબ સોફ્ટવેર.",
+    impact: "મેન્યુઅલ હિસાબ-કિતાબની ઝંઝટ દૂર થઈ અને ગમે ત્યાંથી Firebase માંથી સુરક્ષિત ડેટા એક્સેસ મળે છે.",
+    liveUrl: "https://daxchauhan200-dot.github.io/PocketWeb/",
+    views: 312,
+    likes: 89,
+    theme: "linear-gradient(135deg, #059669 0%, #0f172a 100%)"
+  }
+];
+
+const DEFAULT_REVIEWS = [
+  {
+    id: "rev-1",
+    name: "પરાગભાઈ",
+    business: "શ્રી શિવ શક્તિ જ્વેલરી",
+    rating: 5,
+    comment: "અમારા બિઝનેસ માટે જે ડિજિટલ કેટલોગ અને WhatsApp સિસ્ટમ બનાવી છે તે ખૂબ જ પ્રોફેશનલ અને વાપરવામાં સરળ છે.",
+    approved: true
+  },
+  {
+    id: "rev-2",
+    name: "RK Enterprise Team",
+    business: "RK Enterprise",
+    rating: 5,
+    comment: "સમયસર કામ અને મોબાઈલમાં એકદમ સ્મૂધ ચાલતી વેબસાઈટ મળી. ગ્રાહકો તરફથી સારો પ્રતિસાદ મળી રહ્યો છે.",
+    approved: true
+  },
+  {
+    id: "rev-3",
+    name: "Jay Balvi Store",
+    business: "Jay Balvi Fashion",
+    rating: 5,
+    comment: "નવી ડિઝાઇનથી અમારી ઓનલાઈન ઈન્ક્વાયરી વધી છે. WhatsApp ડાયરેક્ટ બટનથી ઓર્ડર લેવાનું બહુ ઝડપી બન્યું.",
+    approved: true
+  }
+];
