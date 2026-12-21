@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PocketWeb — Private Control Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="ambient-grid"></div>
+
+  <!-- Admin Auth Gate -->
+  <div id="adminGate" class="glass-card auth-gate">
+    <h2 style="margin-bottom:8px;">🔐 PocketWeb Control</h2>
+    <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:20px;">આ પેજ ફક્ત અધિકૃત એડમિન (daxchauhan200@gmail.com) માટે જ છે.</p>
+
+    <div id="adminAuthError" style="display:none;color:var(--accent-rose);font-size:0.86rem;margin-bottom:14px;"></div>
+
+    <button class="btn btn-primary" style="width:100%;margin-bottom:14px;" onclick="adminGoogleSignIn()">🔵 Sign In with Google</button>
+
+    <form id="adminEmailForm" class="form-grid" style="text-align:left;">
+      <input id="admEmail" type="email" class="form-control" placeholder="Admin Email" required />
+      <input id="admPass" type="password" class="form-control" placeholder="Password" required />
+      <button type="submit" class="btn btn-glass">Login with Email</button>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDash" class="admin-shell" style="display:none;">
+    <header class="glass-card admin-header">
+      <div>
+        <h2 style="font-size:1.35rem;">PocketWeb <span class="gradient-text">Secret Admin Panel</span></h2>
+        <span id="adminUserBadge" style="font-size:0.82rem;color:var(--accent-cyan);"></span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-glass btn-sm" onclick="seedDefaultProjects()">⚡ Seed Default Projects</button>
+        <button class="btn btn-glass btn-sm" onclick="loadAdminData()">↻ Refresh</button>
+        <a href="index.html" class="btn btn-primary btn-sm" target="_blank">View Live Site ↗</a>
+        <button class="btn btn-glass btn-sm" onclick="adminSignOut()">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="glass-card kpi-card"><span>Total Projects</span><strong id="kpiProjects">0</strong></div>
+      <div class="glass-card kpi-card"><span>Client Inquiries</span><strong id="kpiInquiries">0</strong></div>
+      <div class="glass-card kpi-card"><span>Reviews</span><strong id="kpiReviews">0</strong></div>
+      <div class="glass-card kpi-card"><span>Total Views</span><strong id="kpiViews">0</strong></div>
+    </div>
+
+    <div class="tab-row">
+      <button id="tab-projects" class="tab-btn active" onclick="switchAdminTab('projects')">📁 Projects</button>
+      <button id="tab-inquiries" class="tab-btn" onclick="switchAdminTab('inquiries')">📩 Inquiries</button>
+      <button id="tab-reviews" class="tab-btn" onclick="switchAdminTab('reviews')">⭐ Reviews</button>
+    </div>
+
+    <!-- Projects Panel -->
+    <div id="panel-projects">
+      <div class="glass-card admin-panel-box">
+        <h3 style="margin-bottom:14px;">નવો પ્રોજેક્ટ ઉમેરો / અપડેટ કરો</h3>
+        <form id="projectForm" class="form-grid">
+          <input type="hidden" id="projId" />
+          <div class="form-row-2">
+            <input id="projTitle" type="text" class="form-control" placeholder="Project Title (e.g. RK Enterprise)" required />
+            <select id="projCategory" class="form-control">
+              <option value="E-commerce">E-commerce</option>
+              <option value="Business Sites">Business Sites</option>
+              <option value="Tools / Billing">Tools / Billing</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <input id="projTag" type="text" class="form-control" placeholder="Tag (e.g. Jewelry Storefront)" />
+            <input id="projUrl" type="url" class="form-control" placeholder="Live URL (optional)" />
+          </div>
+          <input id="projImg" type="text" class="form-control" placeholder="Image Path or URL (default: assets/service-corporate.png)" />
+          <textarea id="projDesc" class="form-control" placeholder="પ્રોજેક્ટનું ટૂંકું વર્ણન..." required></textarea>
+          <input id="projImpact" type="text" class="form-control" placeholder="ગ્રાહકને શું ફાયદો થયો? (Case Study)" />
+          <button type="submit" class="btn btn-primary">Save Project to Firestore</button>
+        </form>
+      </div>
+
+      <div class="glass-card admin-panel-box">
+        <h3 style="margin-bottom:12px;">બધા પ્રોજેક્ટ્સ</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Title</th><th>Category</th><th>Views / Likes</th><th>Live</th><th>Action</th></tr>
+            </thead>
+            <tbody id="adminProjectsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inquiries Panel -->
+    <div id="panel-inquiries" style="display:none;">
+      <div class="glass-card admin-panel-box">
+        <h3 style="margin-bottom:12px;">ગ્રાહકોની ઈન્ક્વાયરી</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Client</th><th>Phone</th><th>Service & Message</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="adminInquiriesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Panel -->
+    <div id="panel-reviews" style="display:none;">
+      <div class="glass-card admin-panel-box">
+        <h3 style="margin-bottom:12px;">ગ્રાહકોના રિવ્યુ</h3>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Client</th><th>Rating</th><th>Comment</th><th>Visibility</th><th>Action</th></tr>
+            </thead>
+            <tbody id="adminReviewsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
