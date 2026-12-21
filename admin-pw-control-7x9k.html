@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PocketWeb — Secret Admin & Billing Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb; --surface: #fff; --navy: #0f2942; --blue: #1d4ed8; --blue-soft: #eff6ff;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0; --border-s: #cbd5e1;
+      --green: #059669; --amber: #d97706; --rose: #dc2626;
+      --font: 'Plus Jakarta Sans', 'Noto Sans Gujarati', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; max-width: 100vw; overflow-x: hidden; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 18px 14px 56px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 10px rgba(15,41,66,0.05); }
+    .header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 14px;
+      border-radius: 10px; font-family: inherit; font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; border: 1px solid transparent; text-decoration: none;
+    }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-outline { background: #fff; border-color: var(--border-s); color: var(--navy); }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-danger { background: #fef2f2; border-color: #fecaca; color: var(--rose); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi span { font-size: 0.79rem; color: var(--muted); font-weight: 600; }
+    .kpi strong { display: block; font-size: 1.55rem; color: var(--navy); margin-top: 2px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab { padding: 9px 15px; border-radius: 999px; border: 1px solid var(--border-s); background: #fff; color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .form-grid { display: grid; gap: 12px; }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-s); background: #fff; color: var(--text); font-family: inherit; font-size: 0.9rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { padding: 5px 10px; border-radius: 999px; border: 1px solid #bfdbfe; background: var(--blue-soft); color: var(--blue); font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .item-row { display: grid; grid-template-columns: 2.2fr 0.7fr 1fr 0.9fr auto; gap: 8px; align-items: center; }
+    .totals { background: var(--bg); border: 1px solid var(--border-s); border-radius: 12px; padding: 14px; display: grid; gap: 6px; font-size: 0.92rem; }
+    .totals .grand { font-size: 1.25rem; font-weight: 800; color: var(--navy); border-top: 1px solid var(--border-s); padding-top: 6px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--navy); background: var(--bg); font-size: 0.76rem; text-transform: uppercase; }
+    .gate { max-width: 430px; margin: 70px auto; text-align: center; }
+    .alert { display: none; padding: 10px 12px; border-radius: 10px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-size: 0.82rem; margin-bottom: 12px; text-align: left; line-height: 1.45; }
+    .alert.ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .sync-pill { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #fef3c7; color: #92400e; }
+    .sync-pill.online { background: #d1fae5; color: #065f46; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; opacity: 0; transition: all 0.25s; z-index: 999; max-width: 92vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    #printInvoiceArea { display: none; }
+    @media print {
+      body { background: #fff !important; }
+      #adminGate, #adminDash, .toast { display: none !important; }
+      #printInvoiceArea { display: block !important; padding: 20px; color: #000; }
+      #printInvoiceArea th, #printInvoiceArea td { border: 1px solid #cbd5e1; color: #000; }
+    }
+    @media (max-width: 900px) { .kpi-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-2 { grid-template-columns: 1fr; } .item-row { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .kpi-grid, .grid-3 { grid-template-columns: 1fr; } .card { padding: 15px; } }
+  </style>
+</head>
+<body>
+  <!-- Admin Auth Gate -->
+  <div id="adminGate" class="card gate">
+    <h2 style="color:var(--navy);margin-bottom:6px;">🔐 PocketWeb Admin Panel</h2>
+    <p style="color:var(--muted);font-size:0.86rem;margin-bottom:14px;">ફક્ત અધિકૃત એડમિન (daxchauhan200@gmail.com) માટે.</p>
+    <div id="gateAlert" class="alert"></div>
+    <button class="btn btn-navy" style="width:100%;margin-bottom:12px;" onclick="admGoogle()">🔵 Sign In with Google</button>
+    <form id="admEmailForm" class="form-grid" style="text-align:left;">
+      <input id="admEmail" type="email" placeholder="Admin Email (daxchauhan200@gmail.com)" required />
+      <input id="admPass" type="password" placeholder="Password" required />
+      <button type="submit" class="btn btn-blue" style="width:100%;">Login with Email</button>
+    </form>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button type="button" class="btn btn-outline" style="flex:1;" onclick="admSignup()">Create Account</button>
+      <button type="button" class="btn btn-outline" style="flex:1;" onclick="admReset()">Forgot Password</button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="adminDash" class="shell" style="display:none;">
+    <header class="card header">
+      <div>
+        <h2 style="color:var(--navy);">PocketWeb <span style="color:var(--blue);">Admin & Billing Software</span></h2>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <small id="admBadge" style="color:var(--blue);font-weight:700;"></small>
+          <span id="syncPill" class="sync-pill">Local + Firebase Sync</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="seedProjects()">⚡ Seed Projects</button>
+        <button class="btn btn-outline" onclick="loadAll()">↻ Refresh</button>
+        <a class="btn btn-navy" href="index.html" target="_blank">Live Site ↗</a>
+        <button class="btn btn-danger" onclick="pwAuth.signOut()">Logout</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card kpi"><span>કુલ બિલિંગ (Revenue)</span><strong id="kRev">₹0</strong></div>
+      <div class="card kpi"><span>મળેલ રકમ (Paid)</span><strong id="kPaid" style="color:var(--green);">₹0</strong></div>
+      <div class="card kpi"><span>બાકી બેલેન્સ (Pending)</span><strong id="kBal" style="color:var(--amber);">₹0</strong></div>
+      <div class="card kpi"><span>કુલ બિલ / ઈન્ક્વાયરી</span><strong id="kCount">0 / 0</strong></div>
+    </div>
+
+    <div class="tabs">
+      <button id="t-billing" class="tab active" onclick="showTab('billing')">🧾 બિલિંગ સોફ્ટવેર</button>
+      <button id="t-ledger" class="tab" onclick="showTab('ledger')">👥 ગ્રાહક ખાતાવહી</button>
+      <button id="t-projects" class="tab" onclick="showTab('projects')">📁 Projects</button>
+      <button id="t-inquiries" class="tab" onclick="showTab('inquiries')">📩 Inquiries</button>
+      <button id="t-reviews" class="tab" onclick="showTab('reviews')">⭐ Reviews</button>
+    </div>
+
+    <!-- TAB 1: BILLING SOFTWARE -->
+    <div id="p-billing">
+      <div class="card">
+        <div class="header" style="margin-bottom:12px;">
+          <h3 style="color:var(--navy);">નવું બિલ બનાવો (Auto Invoice)</h3>
+          <strong id="autoInvNo" style="color:var(--blue);">PW-2026-001</strong>
+        </div>
+        <form id="billForm" class="form-grid">
+          <div class="grid-3">
+            <div><label>ગ્રાહકનું નામ *</label><input id="bClient" required placeholder="દા.ત. રાજેશભાઈ પટેલ" /></div>
+            <div><label>WhatsApp / મોબાઈલ</label><input id="bPhone" type="tel" placeholder="9876543210" /></div>
+            <div><label>તારીખ</label><input id="bDate" type="date" required /></div>
+          </div>
+
+          <div>
+            <label>સેવાઓ / વસ્તુઓ (Items)</label>
+            <div id="billItems" class="form-grid"></div>
+            <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="addItem()">+ લાઈન ઉમેરો</button>
+            <div class="chips">
+              <button type="button" class="chip" onclick="addItem('Multi-Page Website Development',1,5000)">+ Multi-Page Website (₹5,000)</button>
+              <button type="button" class="chip" onclick="addItem('E-Commerce & Admin Panel',1,12000)">+ E-Commerce + Admin (₹12,000)</button>
+              <button type="button" class="chip" onclick="addItem('WhatsApp Order Integration',1,1500)">+ WhatsApp Order (₹1,500)</button>
+              <button type="button" class="chip" onclick="addItem('Firebase Database Setup',1,2500)">+ Firebase Setup (₹2,500)</button>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div><label>ડિસ્કાઉન્ટ (₹)</label><input id="bDisc" type="number" min="0" value="0" oninput="calcBill()" /></div>
+            <div><label>GST (%)</label><input id="bTax" type="number" min="0" max="28" value="0" oninput="calcBill()" /></div>
+            <div><label>મળેલ રકમ (Paid ₹)</label><input id="bPaid" type="number" min="0" value="0" oninput="calcBill()" /></div>
+          </div>
+
+          <div class="totals">
+            <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><strong id="tSub">₹0</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>Discount:</span><strong id="tDisc">-₹0</strong></div>
+            <div style="display:flex;justify-content:space-between;"><span>GST:</span><strong id="tTax">₹0</strong></div>
+            <div class="grand" style="display:flex;justify-content:space-between;"><span>Grand Total:</span><span id="tGrand">₹0</span></div>
+            <div style="display:flex;justify-content:space-between;color:var(--amber);"><strong>Balance Due (બાકી):</strong><strong id="tBal">₹0</strong></div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-navy">💾 બિલ સેવ કરો</button>
+            <button type="button" class="btn btn-outline" onclick="printBill(getBillObj())">🖨 Print / PDF</button>
+            <button type="button" class="btn btn-wa" onclick="waBill(getBillObj())">📲 WhatsApp બિલ મોકલો</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="header" style="margin-bottom:12px;">
+          <h3 style="color:var(--navy);">બધા બિલ (History)</h3>
+          <button class="btn btn-outline" onclick="exportCSV()">⬇ CSV Export</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Invoice</th><th>Client</th><th>Date</th><th>Total</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="billsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CLIENT LEDGER -->
+    <div id="p-ledger" style="display:none;">
+      <div class="card table-wrap">
+        <h3 style="color:var(--navy);margin-bottom:12px;">ગ્રાહક ખાતાવહી (Client Balance Ledger)</h3>
+        <table>
+          <thead><tr><th>Client Name</th><th>Phone</th><th>Invoices</th><th>Total Billing</th><th>Paid</th><th>Pending Balance</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: PROJECTS -->
+    <div id="p-projects" style="display:none;">
+      <div class="card">
+        <h3 style="color:var(--navy);margin-bottom:12px;">નવો પ્રોજેક્ટ ઉમેરો</h3>
+        <form id="projForm" class="form-grid">
+          <div class="grid-3">
+            <input id="pTitle" placeholder="Project Title" required />
+            <select id="pCat"><option>E-commerce</option><option>Business Sites</option><option>Tools / Billing</option></select>
+            <input id="pTag" placeholder="Tag (e.g. Jewelry)" />
+          </div>
+          <input id="pUrl" type="url" placeholder="Live URL (optional)" />
+          <textarea id="pDesc" rows="2" placeholder="ટૂંકું વર્ણન..." required></textarea>
+          <input id="pImpact" placeholder="ગ્રાહકને ફાયદો" />
+          <button type="submit" class="btn btn-navy" style="justify-self:start;">Save Project</button>
+        </form>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Title</th><th>Category</th><th>Views / Likes</th><th>Action</th></tr></thead>
+          <tbody id="projBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: INQUIRIES -->
+    <div id="p-inquiries" style="display:none;">
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Client</th><th>Phone</th><th>Service & Message</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="inqBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 5: REVIEWS -->
+    <div id="p-reviews" style="display:none;">
+      <div class="card table-wrap">
+        <table>
+          <thead><tr><th>Client</th><th>Rating</th><th>Comment</th><th>Action</th></tr></thead>
+          <tbody id="revBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="printInvoiceArea"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script>
+    let bills = JSON.parse(localStorage.getItem("pw_bills_backup") || "[]");
+
+    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function toast(m) { const e = document.getElementById("toast"); e.textContent = m; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 3000); }
+    function alertGate(m, ok=false) { const el = document.getElementById("gateAlert"); el.textContent = m; el.className = "alert" + (ok ? " ok" : ""); el.style.display = "block"; }
+    function isAdmin(u) { return u && u.email && POCKETWEB_CONFIG.adminEmails.map(x => x.toLowerCase()).includes(u.email.toLowerCase()); }
+    function showTab(t) {
+      ["billing","ledger","projects","inquiries","reviews"].forEach(k => {
+        document.getElementById("t-" + k).classList.toggle("active", k === t);
+        document.getElementById("p-" + k).style.display = k === t ? "block" : "none";
+      });
+    }
+
+    async function admGoogle() {
+      const p = new firebase.auth.GoogleAuthProvider();
+      try { await pwAuth.signInWithPopup(p); }
+      catch (err) {
+        if (err.code === "auth/popup-blocked") { await pwAuth.signInWithRedirect(p); return; }
+        alertGate(getFriendlyAuthError(err));
+      }
+    }
+    async function admSignup() {
+      const e = document.getElementById("admEmail").value.trim(), p = document.getElementById("admPass").value;
+      if (!e || !p) return alertGate("ઈમેલ અને પાસવર્ડ લખો.");
+      try { await pwAuth.createUserWithEmailAndPassword(e, p); alertGate("✅ એકાઉન્ટ બની ગયું!", true); }
+      catch (err) { alertGate(getFriendlyAuthError(err)); }
+    }
+    async function admReset() {
+      const e = document.getElementById("admEmail").value.trim();
+      if (!e) return alertGate("પહેલા Email લખો.");
+      try { await pwAuth.sendPasswordResetEmail(e); alertGate("✅ પાસવર્ડ રીસેટ લિંક મોકલી દીધી છે.", true); }
+      catch (err) { alertGate(getFriendlyAuthError(err)); }
+    }
+
+    function addItem(desc="", qty=1, rate=0) {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `
+        <input class="bi-d" placeholder="સેવા / વિગત" value="${esc(desc)}" required />
+        <input class="bi-q" type="number" min="1" value="${qty}" oninput="calcBill()" />
+        <input class="bi-r" type="number" min="0" value="${rate}" oninput="calcBill()" />
+        <strong class="bi-l" style="color:var(--navy);">₹0</strong>
+        <button type="button" class="btn btn-danger" style="padding:6px 10px;" onclick="this.parentElement.remove();calcBill()">×</button>`;
+      document.getElementById("billItems").appendChild(row);
+      calcBill();
+    }
+
+    function getBillObj() {
+      const items = [...document.querySelectorAll(".item-row")].map(r => {
+        const desc = r.querySelector(".bi-d").value.trim() || "Web Service";
+        const qty = Number(r.querySelector(".bi-q").value || 0);
+        const rate = Number(r.querySelector(".bi-r").value || 0);
+        return { desc, qty, rate, amount: qty * rate };
+      });
+      const subtotal = items.reduce((s, i) => s + i.amount, 0);
+      const discount = Number(document.getElementById("bDisc").value || 0);
+      const taxPct = Number(document.getElementById("bTax").value || 0);
+      const after = Math.max(0, subtotal - discount);
+      const taxAmt = Math.round(after * taxPct / 100);
+      const total = after + taxAmt;
+      const paidAmt = Number(document.getElementById("bPaid").value || 0);
+      const balance = Math.max(0, total - paidAmt);
+      const status = balance <= 0 && total > 0 ? "Paid" : paidAmt > 0 ? "Partial" : "Pending";
+      return {
+        id: "bill-" + Date.now(),
+        invoiceNo: document.getElementById("autoInvNo").textContent,
+        client: document.getElementById("bClient").value.trim() || "Client",
+        phone: document.getElementById("bPhone").value.trim(),
+        date: document.getElementById("bDate").value,
+        items, subtotal, discount, taxPct, taxAmt, total, paidAmt, balance, status,
+        createdAt: new Date().toISOString()
+      };
+    }
+
+    function calcBill() {
+      let sub = 0;
+      document.querySelectorAll(".item-row").forEach(r => {
+        const q = Number(r.querySelector(".bi-q").value || 0), rt = Number(r.querySelector(".bi-r").value || 0);
+        const ln = q * rt; sub += ln; r.querySelector(".bi-l").textContent = "₹" + ln.toLocaleString("en-IN");
+      });
+      const disc = Number(document.getElementById("bDisc").value || 0);
+      const taxPct = Number(document.getElementById("bTax").value || 0);
+      const paid = Number(document.getElementById("bPaid").value || 0);
+      const after = Math.max(0, sub - disc);
+      const tax = Math.round(after * taxPct / 100);
+      const grand = after + tax;
+      const bal = Math.max(0, grand - paid);
+      document.getElementById("tSub").textContent = "₹" + sub.toLocaleString("en-IN");
+      document.getElementById("tDisc").textContent = "-₹" + disc.toLocaleString("en-IN");
+      document.getElementById("tTax").textContent = "₹" + tax.toLocaleString("en-IN");
+      document.getElementById("tGrand").textContent = "₹" + grand.toLocaleString("en-IN");
+      document.getElementById("tBal").textContent = "₹" + bal.toLocaleString("en-IN");
+    }
+
+    function printBill(b) {
+      document.getElementById("printInvoiceArea").innerHTML = `
+        <div style="display:flex;justify-content:space-between;border-bottom:3px solid #0f2942;padding-bottom:12px;margin-bottom:18px;">
+          <div><h1 style="color:#0f2942;">POCKETWEB</h1><div>Digital Commerce Systems • Dax Chauhan</div><div>Mo: 8980370599 / 9033002275 / 8140585895</div><div>Email: daxchauhan200@gmail.com</div></div>
+          <div style="text-align:right;"><h2>INVOICE</h2><div><strong>${esc(b.invoiceNo)}</strong></div><div>Date: ${esc(b.date)}</div><div>Status: ${esc(b.status)}</div></div>
+        </div>
+        <div style="margin-bottom:14px;"><strong>Bill To:</strong> ${esc(b.client)} ${b.phone ? `(${esc(b.phone)})` : ""}</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+          <thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+          <tbody>${(b.items||[]).map(i => `<tr><td>${esc(i.desc)}</td><td>${i.qty}</td><td>₹${i.rate}</td><td>₹${i.amount}</td></tr>`).join("")}</tbody>
+        </table>
+        <div style="text-align:right;font-size:1rem;">
+          <div>Subtotal: ₹${b.subtotal}</div><div>Discount: -₹${b.discount}</div><div>GST (${b.taxPct||0}%): ₹${b.taxAmt||0}</div>
+          <div style="font-size:1.3rem;font-weight:800;margin-top:4px;">Total: ₹${b.total}</div>
+          <div>Paid: ₹${b.paidAmt||0} | Balance Due: ₹${b.balance||0}</div>
+        </div>`;
+      window.print();
+    }
+
+    function waBill(b) {
+      const clean = String(b.phone||"").replace(/\D/g,"");
+      const num = clean.length === 10 ? "91"+clean : (clean || POCKETWEB_CONFIG.whatsappPrimary);
+      const lines = (b.items||[]).map(i => `• ${i.desc} (${i.qty}×₹${i.rate}) = ₹${i.amount}`).join("\n");
+      const msg = `*PocketWeb — Invoice ${b.invoiceNo}*\nDate: ${b.date}\nClient: ${b.client}\n\n${lines}\n\nTotal: ₹${b.total}\nPaid: ₹${b.paidAmt}\nBalance: ₹${b.balance}\nStatus: ${b.status}`;
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    function exportCSV() {
+      const rows = [["InvoiceNo","Client","Phone","Date","Subtotal","Discount","GST","Total","Paid","Balance","Status"]];
+      bills.forEach(b => rows.push([b.invoiceNo, b.client, b.phone, b.date, b.subtotal, b.discount, b.taxAmt, b.total, b.paidAmt, b.balance, b.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"})); a.download = "pocketweb-bills.csv"; a.click();
+    }
+
+    function renderLedger() {
+      const map = {};
+      bills.forEach(b => {
+        const key = (b.client || "Unknown").trim().toLowerCase();
+        if (!map[key]) map[key] = { name: b.client, phone: b.phone, count: 0, total: 0, paid: 0, bal: 0 };
+        map[key].count++; map[key].total += Number(b.total||0); map[key].paid += Number(b.paidAmt||0); map[key].bal += Number(b.balance||0);
+      });
+      const list = Object.values(map);
+      document.getElementById("ledgerBody").innerHTML = list.length
+        ? list.map(c => `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.phone||"-")}</td><td>${c.count}</td><td>₹${c.total.toLocaleString("en-IN")}</td><td style="color:var(--green);">₹${c.paid.toLocaleString("en-IN")}</td><td style="color:var(--amber);font-weight:700;">₹${c.bal.toLocaleString("en-IN")}</td></tr>`).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">હજી કોઈ ખાતાવહી ડેટા નથી.</td></tr>`;
+    }
+
+    function renderBillsUI() {
+      const rev = bills.reduce((s,b) => s + Number(b.total||0), 0);
+      const paid = bills.reduce((s,b) => s + Number(b.paidAmt||0), 0);
+      const bal = bills.reduce((s,b) => s + Number(b.balance||0), 0);
+      document.getElementById("kRev").textContent = "₹" + rev.toLocaleString("en-IN");
+      document.getElementById("kPaid").textContent = "₹" + paid.toLocaleString("en-IN");
+      document.getElementById("kBal").textContent = "₹" + bal.toLocaleString("en-IN");
+      document.getElementById("autoInvNo").textContent = `PW-${new Date().getFullYear()}-${String(bills.length + 1).padStart(3,"0")}`;
+      document.getElementById("billsBody").innerHTML = bills.length
+        ? bills.map((b, i) => `<tr>
+            <td><strong>${esc(b.invoiceNo)}</strong></td>
+            <td>${esc(b.client)}<br><small style="color:var(--muted)">${esc(b.phone||"")}</small></td>
+            <td>${esc(b.date)}</td>
+            <td><strong>₹${Number(b.total||0).toLocaleString("en-IN")}</strong></td>
+            <td style="color:var(--amber);font-weight:700;">₹${Number(b.balance||0).toLocaleString("en-IN")}</td>
+            <td>${esc(b.status)}</td>
+            <td style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn btn-outline" style="padding:4px 8px;" onclick="printBill(bills[${i}])">PDF</button>
+              <button class="btn btn-wa" style="padding:4px 8px;" onclick="waBill(bills[${i}])">WA</button>
+              <button class="btn btn-danger" style="padding:4px 8px;" onclick="delBill('${esc(b.id)}')">×</button>
+            </td></tr>`).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">હજી કોઈ બિલ સેવ નથી.</td></tr>`;
+      renderLedger();
+    }
+
+    async function delBill(id) {
+      if (!confirm("આ બિલ ડિલીટ કરવું છે?")) return;
+      bills = bills.filter(b => b.id !== id);
+      localStorage.setItem("pw_bills_backup", JSON.stringify(bills));
+      if (pwDb) pwDb.collection("bills").doc(id).delete().catch(()=>{});
+      renderBillsUI();
+    }
+
+    async function seedProjects() {
+      if (!pwDb) return toast("Firebase જોડાયેલ નથી.");
+      try {
+        const batch = pwDb.batch();
+        DEFAULT_PROJECTS.forEach(p => batch.set(pwDb.collection("projects").doc(p.id), p, { merge: true }));
+        await batch.commit(); toast("✅ Default projects seeded!"); loadAll();
+      } catch (e) { toast("Seed error: " + e.message); }
+    }
+
+    async function loadAll() {
+      const pill = document.getElementById("syncPill");
+      let inqLen = 0;
+      if (pwDb) {
+        try {
+          const [bSnap, pSnap, iSnap, rSnap] = await Promise.all([
+            pwDb.collection("bills").get(),
+            pwDb.collection("projects").get(),
+            pwDb.collection("inquiries").get(),
+            pwDb.collection("reviews").get()
+          ]);
+          pill.textContent = "● Firebase Connected"; pill.className = "sync-pill online";
+          if (!bSnap.empty) {
+            bills = bSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.createdAt||"").localeCompare(a.createdAt||""));
+            localStorage.setItem("pw_bills_backup", JSON.stringify(bills));
+          }
+          const projects = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const inqs = iSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.createdAt||"").localeCompare(a.createdAt||""));
+          const revs = rSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.createdAt||"").localeCompare(a.createdAt||""));
+          inqLen = inqs.length;
+
+          document.getElementById("projBody").innerHTML = projects.map(p => `<tr><td><strong>${esc(p.title)}</strong></td><td>${esc(p.category)}</td><td>👁 ${Number(p.views||0)} / ❤️ ${Number(p.likes||0)}</td><td><button class="btn btn-danger" style="padding:4px 9px;" onclick="pwDb.collection('projects').doc('${esc(p.id)}').delete().then(loadAll)">Delete</button></td></tr>`).join("") || `<tr><td colspan="4">Seed Projects બટન દબાવો.</td></tr>`;
+          document.getElementById("inqBody").innerHTML = inqs.map(i => `<tr><td><strong>${esc(i.name)}</strong><br><small>${esc(i.business)}</small></td><td><a href="tel:${esc(i.phone)}">${esc(i.phone)}</a></td><td><strong>${esc(i.service)}</strong><br><small>${esc(i.message)}</small></td><td><select onchange="pwDb.collection('inquiries').doc('${esc(i.id)}').update({status:this.value}).then(()=>toast('Updated!'))"><option ${i.status==="Pending"?"selected":""}>Pending</option><option ${i.status==="In Progress"?"selected":""}>In Progress</option><option ${i.status==="Completed"?"selected":""}>Completed</option></select></td><td><button class="btn btn-danger" style="padding:4px 9px;" onclick="pwDb.collection('inquiries').doc('${esc(i.id)}').delete().then(loadAll)">Delete</button></td></tr>`).join("") || `<tr><td colspan="5">કોઈ ઈન્ક્વાયરી નથી.</td></tr>`;
+          document.getElementById("revBody").innerHTML = revs.map(r => `<tr><td><strong>${esc(r.name)}</strong></td><td style="color:var(--amber)">${"★".repeat(Number(r.rating||5))}</td><td>${esc(r.comment)}</td><td><button class="btn btn-danger" style="padding:4px 9px;" onclick="pwDb.collection('reviews').doc('${esc(r.id)}').delete().then(loadAll)">Delete</button></td></tr>`).join("") || `<tr><td colspan="4">કોઈ રિવ્યુ નથી.</td></tr>`;
+        } catch (err) {
+          pill.textContent = "Local Backup Mode"; pill.className = "sync-pill";
+        }
+      }
+      renderBillsUI();
+      document.getElementById("kCount").textContent = `${bills.length} / ${inqLen}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("bDate").value = new Date().toISOString().split("T")[0];
+      addItem("Multi-Page Website Development", 1, 5000);
+
+      document.getElementById("admEmailForm").onsubmit = async e => {
+        e.preventDefault();
+        try { await pwAuth.signInWithEmailAndPassword(document.getElementById("admEmail").value.trim(), document.getElementById("admPass").value); }
+        catch (err) { alertGate(getFriendlyAuthError(err)); }
+      };
+      document.getElementById("billForm").onsubmit = async e => {
+        e.preventDefault();
+        const bill = getBillObj();
+        bills.unshift(bill);
+        localStorage.setItem("pw_bills_backup", JSON.stringify(bills));
+        if (pwDb) pwDb.collection("bills").doc(bill.id).set(bill).catch(() => {});
+        toast("✅ બિલ સેવ થઈ ગયું!");
+        e.target.reset();
+        document.getElementById("bDate").value = new Date().toISOString().split("T")[0];
+        document.getElementById("billItems").innerHTML = "";
+        addItem("Multi-Page Website Development", 1, 5000);
+        renderBillsUI();
+      };
+      document.getElementById("projForm").onsubmit = async e => {
+        e.preventDefault();
+        const title = document.getElementById("pTitle").value.trim();
+        const id = title.toLowerCase().replace(/[^a-z0-9]+/g,"-") || "proj-"+Date.now();
+        await pwDb.collection("projects").doc(id).set({
+          title, category: document.getElementById("pCat").value, tag: document.getElementById("pTag").value.trim(),
+          liveUrl: document.getElementById("pUrl").value.trim(), description: document.getElementById("pDesc").value.trim(),
+          impact: document.getElementById("pImpact").value.trim(), views: 0, likes: 0
+        }, { merge: true });
+        e.target.reset(); toast("✅ Project saved!"); loadAll();
+      };
+
+      if (pwAuth) {
+        pwAuth.getRedirectResult().catch(err => { if (err && err.code) alertGate(getFriendlyAuthError(err)); });
+        pwAuth.onAuthStateChanged(u => {
+          const ok = isAdmin(u);
+          document.getElementById("adminGate").style.display = ok ? "none" : "block";
+          document.getElementById("adminDash").style.display = ok ? "block" : "none";
+          if (u && !ok) alertGate(`Access Denied: ${u.email} અધિકૃત એડમિન નથી.`);
+          if (ok) { document.getElementById("admBadge").textContent = u.email; loadAll(); }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>PocketWeb — Professional Web & E-Commerce Solutions</title>
+  <meta name="description" content="PocketWeb creates clean, fast, mobile-friendly business websites, e-commerce catalogs, and billing portals with direct WhatsApp order integration." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       PocketWeb — Clean Executive Light Theme (Built for Business Owners)
+       ===================================================================== */
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --navy: #0f2942;
+      --navy-soft: #1e3a5f;
+      --blue: #1d4ed8;
+      --blue-light: #eff6ff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --rose: #dc2626;
+      --shadow-sm: 0 2px 8px rgba(15, 41, 66, 0.05);
+      --shadow-md: 0 12px 30px -12px rgba(15, 41, 66, 0.12);
+      --shadow-lg: 0 22px 48px -18px rgba(15, 41, 66, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --font: 'Plus Jakarta Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    img, svg { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      padding: 64px 0;
+      width: 100%;
+      overflow-x: clip;
+    }
+
+    .section-white {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 38px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-light);
+      border: 1px solid #bfdbfe;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 2vw, 1.04rem);
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: var(--navy);
+      color: #f8fafc;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-bar a {
+      color: #93c5fd;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Navbar — Zero overflow on mobile */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 66px;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-text span { color: var(--blue); }
+    .brand-sub { display: block; font-size: 0.68rem; color: var(--text-muted); font-weight: 500; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 112px;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 1.2rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-sm { padding: 8px 13px; font-size: 0.82rem; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-soft); transform: translateY(-1px); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: #1e40af; }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--navy); }
+    .btn-outline:hover { background: var(--surface-soft); border-color: var(--navy); }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-wa:hover { background: #047857; transform: translateY(-1px); }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px 5px 5px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-light);
+      border: 1px solid #bfdbfe;
+      color: var(--navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 130px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5fb 100%);
+      padding: 52px 0 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 4.4vw, 3.15rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span { color: var(--blue); }
+
+    .hero-sub {
+      color: var(--text-secondary);
+      font-size: clamp(0.96rem, 2vw, 1.08rem);
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Clean Business Summary Visual Card (Hero Right) */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      min-width: 0;
+    }
+
+    .hero-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .live-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .pillar-list { display: grid; gap: 12px; }
+    .pillar-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .pillar-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .pillar-item strong { display: block; color: var(--navy); font-size: 0.92rem; }
+    .pillar-item span { font-size: 0.82rem; color: var(--text-secondary); }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #bfdbfe;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--blue-light);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .check-list li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    /* Why PocketWeb / Psychology */
+    .psy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .metric-panel {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .metric-box strong { display: block; font-size: 1.65rem; color: #93c5fd; }
+    .metric-box span { font-size: 0.79rem; color: #cbd5e1; }
+
+    /* Portfolio with Clean Device Mockup Frame */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .mockup-wrap {
+      position: relative;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px 18px 12px;
+      margin-bottom: 14px;
+    }
+
+    .laptop {
+      width: 92%;
+      border-radius: 10px 10px 3px 3px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .laptop-bar {
+      height: 16px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 8px;
+    }
+
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; }
+    .laptop-body {
+      padding: 12px;
+      color: #fff;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      width: 68px;
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 3px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .phone-inner {
+      border-radius: 9px;
+      padding: 7px 5px;
+      color: #fff;
+      font-size: 0.52rem;
+      font-weight: 700;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tag {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .like-btn {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .like-btn.liked { border-color: #fda4af; background: #fff1f2; color: var(--rose); }
+
+    .impact-box {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--green-soft);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+    }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+    /* Founder Card */
+    .founder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 26px;
+      align-items: center;
+    }
+
+    .monogram {
+      width: 108px;
+      height: 108px;
+      border-radius: 24px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 2.4rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Reviews */
+    .stars { color: var(--amber); font-size: 1rem; letter-spacing: 2px; margin-bottom: 8px; }
+    .star-picker { display: flex; gap: 6px; font-size: 1.55rem; cursor: pointer; }
+    .star-picker span { color: #cbd5e1; }
+    .star-picker span.active { color: var(--amber); }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .contact-action-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-decoration: none;
+      color: var(--navy);
+      transition: all 0.2s;
+    }
+
+    .contact-action-card:hover {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .contact-action-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .form-grid { display: grid; gap: 13px; }
+    .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.83rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      max-width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    textarea { min-height: 100px; resize: vertical; }
+
+    /* Footer */
+    .footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 32px 0;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer a { color: #e2e8f0; text-decoration: none; margin-right: 14px; font-weight: 500; }
+    .footer a:hover { color: #93c5fd; }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .modal-box.wide { max-width: 900px; }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--navy);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active { background: var(--blue-light); border-color: #bfdbfe; color: var(--blue); }
+
+    .auth-alert {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .auth-success {
+      background: var(--green-soft);
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .preview-stage {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .preview-shell {
+      width: 100%;
+      height: 420px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      overflow: hidden;
+      transition: width 0.25s;
+    }
+
+    .preview-shell.tablet { width: 700px; max-width: 100%; }
+    .preview-shell.mobile { width: 340px; max-width: 100%; border-radius: 18px; }
+    .preview-shell iframe { width: 100%; height: 100%; border: 0; }
+
+    .dash-item {
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .status-pill {
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-progress { background: #dbeafe; color: #1e40af; }
+    .status-completed { background: #d1fae5; color: #065f46; }
+
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.42);
+      text-decoration: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 300;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.25s;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Mobile Auto-Fit Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid, .psy-grid, .contact-grid { grid-template-columns: 1fr; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .founder-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .contact-links-grid { justify-content: center; }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 14px 16px;
+        gap: 12px;
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .section { padding: 48px 0; }
+      .hero { padding: 36px 0 44px; }
+      .brand-sub { display: none; }
+      .btn-group .btn { width: 100%; }
+      .founder-card { padding: 22px 16px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span data-i18n="urgency_text">આ મહિનામાં માત્ર 3 નવા બિઝનેસ માટે ખાસ ડિસ્કાઉન્ટ ઉપલબ્ધ છે!</span>
+    <a href="#contact" data-i18n="urgency_cta">આજે જ સ્લોટ બુક કરો →</a>
+  </div>
+
+  <!-- Clean Executive Header -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">P</span>
+        <span class="brand-text">Pocket<span>Web</span><span class="brand-sub">Digital Commerce Systems</span></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#solutions" data-i18n="nav_solutions">સોલ્યુશન્સ</a></li>
+        <li><a href="#psychology" data-i18n="nav_why">શા માટે?</a></li>
+        <li><a href="#portfolio" data-i18n="nav_portfolio">પોર્ટફોલિયો</a></li>
+        <li><a href="#founder" data-i18n="nav_founder">ફાઉન્ડર</a></li>
+        <li><a href="#reviews" data-i18n="nav_reviews">રિવ્યુ</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">સંપર્ક</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language"></select>
+        <button id="authNavBtn" class="btn btn-primary btn-sm" onclick="openModal('authModal')" data-i18n="btn_signin">સાઈન ઇન</button>
+        <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero_badge">નાના વેપારથી એન્ટરપ્રાઇઝ સુધી • સરળ અને વિશ્વસનીય</span>
+          <h1 class="hero-title" data-i18n="hero_title">
+            એવી વેબસાઈટ જે સામાન્ય માણસને સમજાય અને <span>મોટા બિઝનેસમેનને પ્રભાવિત કરે.</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            PocketWeb બનાવે છે ક્લીન, હાઈ-સ્પીડ અને 100% મોબાઈલ-ફ્રેન્ડલી વેબસાઈટ્સ — જે તમારા ગ્રાહકોનો વિશ્વાસ જીતીને WhatsApp પર સીધા ઓર્ડર અને ઈન્ક્વાયરી લાવે છે.
+          </p>
+
+          <div class="btn-group">
+            <a class="btn btn-wa" href="https://wa.me/918980370599?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%20PocketWeb%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%A8%E0%AA%B5%E0%AB%80%20%E0%AA%B5%E0%AB%87%E0%AA%AC%E0%AA%B8%E0%AA%BE%E0%AA%88%E0%AA%9F%20%E0%AA%AC%E0%AA%A8%E0%AA%BE%E0%AA%B5%E0%AA%B5%E0%AB%80%20%E0%AA%9B%E0%AB%87." target="_blank" rel="noopener" data-i18n="cta_wa">WhatsApp પર વાત કરો</a>
+            <a class="btn btn-outline" href="tel:+918980370599">📞 +91 89803 70599</a>
+            <a class="btn btn-primary" href="#portfolio" data-i18n="cta_portfolio">અમારું કામ જુઓ</a>
+          </div>
+
+          <div class="trust-strip">
+            <span class="trust-pill">✓ 100% Mobile Friendly</span>
+            <span class="trust-pill">✓ Fast Loading</span>
+            <span class="trust-pill">✓ Secure Firebase</span>
+            <span class="trust-pill">✓ WhatsApp Ready</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <strong style="color:var(--navy);">PocketWeb Standards</strong>
+            <span class="live-badge">● Active</span>
+          </div>
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <div class="pillar-icon">🛡</div>
+              <div>
+                <strong data-i18n="p1_t">100% વિશ્વાસ અને સુરક્ષા</strong>
+                <span data-i18n="p1_d">દરેક ગ્રાહક નિશ્ચિંતપણે સંપર્ક અને ઓર્ડર કરી શકે તેવું માળખું.</span>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon">🎯</div>
+              <div>
+                <strong data-i18n="p2_t">સાયકોલોજિકલ ક્લેરિટી</strong>
+                <span data-i18n="p2_d">0.05 સેકન્ડમાં સારી છાપ ઊભી કરતી સાફ-સુથરી બિઝનેસ ડિઝાઇન.</span>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon">📱</div>
+              <div>
+                <strong data-i18n="p3_t">દરેક મોબાઈલમાં પરફેક્ટ ફિટ</strong>
+                <span data-i18n="p3_d">નાના ફોનથી લઈને મોટા કોમ્પ્યુટર સુધી ઓટો-એડજસ્ટ સ્ક્રીન.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="sol_tag">અમારી સેવાઓ</span>
+          <h2 class="section-title" data-i18n="sol_title">દરેક સ્તરના બિઝનેસ માટે ડિજિટલ સોલ્યુશન્સ</h2>
+          <p class="section-sub" data-i18n="sol_sub">તમે નાની દુકાન ચલાવતા હોવ કે મોટી કંપની, અમારી સિસ્ટમ તમારી જરૂરિયાત મુજબ તૈયાર થાય છે.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="service-icon">🛍</div>
+            <h3 data-i18n="s1_t">E-Commerce & Catalog</h3>
+            <p data-i18n="s1_d">ઓનલાઈન પ્રોડક્ટ શોરૂમ, કેટેગરી ફિલ્ટર અને સીધા WhatsApp ઓર્ડર સાથેની ઝડપી વેબસાઈટ.</p>
+            <ul class="check-list">
+              <li>કેટેગરી & પ્રોડક્ટ ફિલ્ટર</li>
+              <li>સીધું WhatsApp ઓર્ડર બટન</li>
+              <li>મોબાઈલ-ફર્સ્ટ ક્લીન લેઆઉટ</li>
+            </ul>
+            <button class="btn btn-primary btn-sm" style="margin-top:auto;" onclick="selectSolution('Global E-Commerce Platform')" data-i18n="btn_details">વિગતો મેળવો →</button>
+          </article>
+
+          <article class="card">
+            <div class="service-icon">🏢</div>
+            <h3 data-i18n="s2_t">Corporate & Brand Website</h3>
+            <p data-i18n="s2_d">વેપારીઓ, ક્લાયન્ટ્સ અને કંપનીઓ સામે તમારી મજબૂત અને પ્રતિષ્ઠિત છાપ ઊભી કરતી વેબસાઈટ.</p>
+            <ul class="check-list">
+              <li>પ્રોફેશનલ લાઈટ થીમ UI</li>
+              <li>9 ભારતીય ભાષાઓનો સપોર્ટ</li>
+              <li>કોલ, ઈમેલ & WhatsApp લિંક્સ</li>
+            </ul>
+            <button class="btn btn-primary btn-sm" style="margin-top:auto;" onclick="selectSolution('Corporate & Brand Website')" data-i18n="btn_details">વિગતો મેળવો →</button>
+          </article>
+
+          <article class="card">
+            <div class="service-icon">🧾</div>
+            <h3 data-i18n="s3_t">Billing & Business Portal</h3>
+            <p data-i18n="s3_d">Firebase આધારિત બિલિંગ સોફ્ટવેર, ગ્રાહક ખાતાવહી (લેજર), PDF પ્રિન્ટ અને CSV એક્સપોર્ટ.</p>
+            <ul class="check-list">
+              <li>ઓટોમેટિક બિલ & GST કેલ્ક્યુલેટર</li>
+              <li>ગ્રાહક બાકી બેલેન્સ લેજર</li>
+              <li>સિક્રેટ એડમિન કંટ્રોલ પેનલ</li>
+            </ul>
+            <button class="btn btn-primary btn-sm" style="margin-top:auto;" onclick="selectSolution('Billing & Business Portal')" data-i18n="btn_details">વિગતો મેળવો →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why PocketWeb (Psychology & Trust) -->
+    <section id="psychology" class="section section-white">
+      <div class="container psy-grid">
+        <div>
+          <span class="eyebrow" data-i18n="psy_tag">DESIGN SCIENCE</span>
+          <h2 class="section-title" style="text-align:left;" data-i18n="psy_title">ગ્રાહકના વિશ્વાસને સમજીને બનાવેલી વેબસાઈટ</h2>
+          <p class="section-sub" style="margin-bottom:20px;" data-i18n="psy_desc">
+            જ્યારે કોઈ વ્યક્તિ તમારી વેબસાઈટ ખોલે છે, ત્યારે માત્ર 0.05 સેકન્ડમાં તે નક્કી કરી લે છે કે તમારી પર વિશ્વાસ કરવો કે નહીં. આંખોને આરામ આપતી લાઈટ થીમ અને સરળ બટન્સ ગ્રાહકને તરત જ નિર્ણય લેવા પ્રેરે છે.
+          </p>
+          <ul class="check-list">
+            <li>શૂન્ય ગૂંચવણ — દરેક ઉંમરના વેપારી અને ગ્રાહક સરળતાથી વાપરી શકે.</li>
+            <li>ડાયરેક્ટ કોલ, ઈમેલ અને WhatsApp — ગ્રાહકને સંપર્ક કરવામાં વાર ન લાગે.</li>
+            <li>દરેક સ્ક્રીનમાં પરફેક્ટ ફિટ — મોબાઈલ, ટેબ્લેટ અને લેપટોપમાં એકસરખો અનુભવ.</li>
+          </ul>
+        </div>
+        <div class="metric-panel">
+          <div style="font-size:0.78rem;letter-spacing:0.06em;color:#93c5fd;font-weight:700;">BUSINESS IMPACT</div>
+          <h3 style="font-size:1.5rem;margin-top:4px;">PocketWeb Architecture</h3>
+          <div class="metric-grid">
+            <div class="metric-box"><strong>0.5s</strong><span>ઝડપી લોડિંગ સ્પીડ</span></div>
+            <div class="metric-box"><strong>3X</strong><span>વધુ ગ્રાહક વિશ્વાસ</span></div>
+            <div class="metric-box"><strong>9</strong><span>ભારતીય ભાષાઓ</span></div>
+            <div class="metric-box"><strong>100%</strong><span>મોબાઈલ ઓટો-ફિટ</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="pf_tag">અમારું કામ</span>
+          <h2 class="section-title" data-i18n="pf_title">લાઈવ ડિવાઇસ મોકઅપ પોર્ટફોલિયો</h2>
+          <p class="section-sub" data-i18n="pf_sub">દરેક પ્રોજેક્ટ પર ક્લિક કરીને લાઈવ પ્રિવ્યુ જુઓ અથવા પસંદ આવે તો લાઈક/સેવ કરો.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="All">બધા</button>
+          <button class="filter-btn" data-filter="E-commerce">E-commerce</button>
+          <button class="filter-btn" data-filter="Business Sites">Business Sites</button>
+          <button class="filter-btn" data-filter="Tools / Billing">Tools / Billing</button>
+        </div>
+
+        <div class="grid-2" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- Founder Profile (Professional — NO Age, NO Grade!) -->
+    <section id="founder" class="section section-white">
+      <div class="container">
+        <div class="founder-card">
+          <div class="monogram">DC</div>
+          <div>
+            <span class="eyebrow">Founder & Lead Web Architect</span>
+            <h2 style="font-size:1.95rem;color:var(--navy);margin-bottom:8px;">Dax Chauhan</h2>
+            <p style="color:var(--text-secondary);" data-i18n="founder_bio">
+              હું વેપારીઓ અને બિઝનેસ ઓનર્સને તેમના કામને ઓનલાઈન લઈ જવામાં મદદ કરું છું. મારો હેતુ સાફ-સુથરી, ઝડપી અને વિશ્વસનીય વેબ સિસ્ટમ બનાવવાનો છે જે ગ્રાહકોનો વિશ્વાસ વધારે અને સીધા WhatsApp પર ઓર્ડર લાવે.
+            </p>
+            <div class="contact-links-grid">
+              <a class="btn btn-wa btn-sm" href="https://wa.me/918980370599?text=Hello%20Dax%20Chauhan%20(PocketWeb)" target="_blank" rel="noopener">💬 WhatsApp</a>
+              <a class="btn btn-outline btn-sm" href="tel:+918980370599">📞 8980370599</a>
+              <a class="btn btn-outline btn-sm" href="tel:+919033002275">📞 9033002275</a>
+              <a class="btn btn-outline btn-sm" href="tel:+918140585895">📞 8140585895</a>
+              <a class="btn btn-blue btn-sm" href="mailto:daxchauhan200@gmail.com">✉ daxchauhan200@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Reviews -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Testimonials</span>
+          <h2 class="section-title" data-i18n="rev_title">અમારા ગ્રાહકો શું કહે છે</h2>
+        </div>
+
+        <div class="grid-3" id="reviewsGrid"></div>
+
+        <div class="card" style="max-width:620px;margin:24px auto 0;">
+          <h3 style="margin-bottom:8px;">તમારો રિવ્યુ આપો</h3>
+          <div id="reviewLoginGate">
+            <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:12px;">સ્ટાર રેટિંગ અને રિવ્યુ આપવા માટે કૃપા કરીને સાઈન ઇન કરો.</p>
+            <button class="btn btn-primary btn-sm" onclick="openModal('authModal')">સાઈન ઇન કરો</button>
+          </div>
+          <form id="reviewForm" class="form-grid" style="display:none;">
+            <div class="star-picker" id="starPicker">
+              <span data-star="1" class="active">★</span><span data-star="2" class="active">★</span>
+              <span data-star="3" class="active">★</span><span data-star="4" class="active">★</span><span data-star="5" class="active">★</span>
+            </div>
+            <input id="revBiz" placeholder="બિઝનેસનું નામ (વૈકલ્પિક)" />
+            <textarea id="revComment" placeholder="PocketWeb સાથેનો તમારો અનુભવ લખો..." required></textarea>
+            <button type="submit" class="btn btn-primary">રિવ્યુ સબમિટ કરો</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Direct Contact</span>
+          <h2 class="section-title" data-i18n="contact_title">તમારો પ્રોજેક્ટ શરૂ કરો</h2>
+          <p class="section-sub">કોલ કરો, ઈમેલ કરો અથવા ફોર્મ ભરો — તમારી ઈન્ક્વાયરી Firebase માં સેવ થઈને સીધી WhatsApp પર ખુલશે.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3>સીધો સંપર્ક (Direct Links)</h3>
+            <p>નીચેના કોઈપણ વિકલ્પ પર ક્લિક કરીને સીધો સંપર્ક કરી શકો છો.</p>
+            <div class="form-grid">
+              <a class="contact-action-card" href="tel:+918980370599">
+                <span class="contact-action-icon">📞</span>
+                <div><strong>કોલ કરો (Primary)</strong><div style="font-size:0.84rem;color:var(--text-secondary);">+91 89803 70599</div></div>
+              </a>
+              <a class="contact-action-card" href="tel:+919033002275">
+                <span class="contact-action-icon">📱</span>
+                <div><strong>વૈકલ્પિક નંબર</strong><div style="font-size:0.84rem;color:var(--text-secondary);">9033002275 / 8140585895</div></div>
+              </a>
+              <a class="contact-action-card" href="mailto:daxchauhan200@gmail.com?subject=PocketWeb%20Website%20Inquiry">
+                <span class="contact-action-icon">✉</span>
+                <div><strong>ઈમેલ મોકલો</strong><div style="font-size:0.84rem;color:var(--text-secondary);word-break:break-all;">daxchauhan200@gmail.com</div></div>
+              </a>
+              <a class="contact-action-card" href="https://wa.me/918980370599?text=Hello%20PocketWeb" target="_blank" rel="noopener">
+                <span class="contact-action-icon" style="color:var(--green);">💬</span>
+                <div><strong>WhatsApp ચેટ</strong><div style="font-size:0.84rem;color:var(--text-secondary);">ઝડપી જવાબ મેળવો</div></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <form id="leadForm" class="form-grid">
+              <div class="form-row-2">
+                <div><label for="leadName">તમારું નામ *</label><input id="leadName" required placeholder="દા.ત. રાજેશભાઈ પટેલ" /></div>
+                <div><label for="leadPhone">WhatsApp નંબર *</label><input id="leadPhone" type="tel" required placeholder="9876543210" /></div>
+              </div>
+              <div class="form-row-2">
+                <div><label for="leadBiz">બિઝનેસનું નામ</label><input id="leadBiz" placeholder="દા.ત. Patel Traders" /></div>
+                <div>
+                  <label for="leadService">પ્રોજેક્ટનો પ્રકાર</label>
+                  <select id="leadService">
+                    <option value="Global E-Commerce Platform">Global E-Commerce Platform</option>
+                    <option value="Corporate & Brand Website">Corporate & Brand Website</option>
+                    <option value="Billing & Business Portal">Billing & Business Portal</option>
+                    <option value="Custom Website">Custom Website</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="leadMsg">તમારી જરૂરિયાત લખો *</label>
+                <textarea id="leadMsg" required placeholder="નમસ્તે PocketWeb, મારે મારા બિઝનેસ માટે નવી વેબસાઈટ બનાવવી છે..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-wa">Firebase સેવ & WhatsApp મોકલો</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Zero Admin Links!) -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;">PocketWeb</strong> — Digital Commerce Systems • Dax Chauhan
+      </div>
+      <div>
+        <a href="tel:+918980370599">📞 8980370599</a>
+        <a href="mailto:daxchauhan200@gmail.com">✉ daxchauhan200@gmail.com</a>
+        <a href="https://wa.me/918980370599" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div>© 2026 PocketWeb. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="wa-float" href="https://wa.me/918980370599?text=Hello%20PocketWeb" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .08 5.38.08 11.98c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.62a11.94 11.94 0 0 0 5.86 1.49h.01c6.6 0 11.98-5.38 11.98-11.98 0-3.2-1.25-6.21-3.53-8.41zM12.07 21.85h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.68.96.98-3.59-.24-.37a9.89 9.89 0 0 1-1.52-5.28c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.86-9.95 9.86zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <!-- Live Preview Modal -->
+  <div class="modal-overlay" id="previewModal" onclick="if(event.target===this) closeModal('previewModal')">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeModal('previewModal')">×</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-right:36px;">
+        <h3 id="previewTitle" style="color:var(--navy);">Live Preview</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="tab-btn vp-btn active" data-vp="desktop" onclick="setPreviewMode('desktop')">🖥 Desktop</button>
+          <button class="tab-btn vp-btn" data-vp="tablet" onclick="setPreviewMode('tablet')">📱 Tablet</button>
+          <button class="tab-btn vp-btn" data-vp="mobile" onclick="setPreviewMode('mobile')">📲 Mobile</button>
+          <a id="previewExt" class="btn btn-primary btn-sm" href="#" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-shell" id="previewShell">
+          <iframe id="previewFrame" title="Project Preview"></iframe>
+          <div id="previewFallback" style="display:none;height:100%;align-items:center;justify-content:center;padding:24px;text-align:center;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Auth Modal with Clear Error Diagnostics -->
+  <div class="modal-overlay" id="authModal" onclick="if(event.target===this) closeModal('authModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('authModal')">×</button>
+      <h3 style="color:var(--navy);margin-bottom:4px;">PocketWeb Account</h3>
+      <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:14px;">ઓર્ડર સ્ટેટસ ટ્રેકિંગ, વિશલિસ્ટ અને રિવ્યુ માટે લોગિન કરો.</p>
+
+      <div id="authAlert" class="auth-alert"></div>
+
+      <button class="btn btn-outline" style="width:100%;margin-bottom:14px;" onclick="googleSignIn()">🔵 Continue with Google</button>
+
+      <div class="tab-row">
+        <button id="tabLogin" class="tab-btn active" onclick="setAuthMode('login')">Login</button>
+        <button id="tabSignup" class="tab-btn" onclick="setAuthMode('signup')">Sign Up</button>
+      </div>
+
+      <form id="emailAuthForm" class="form-grid">
+        <input type="hidden" id="authMode" value="login" />
+        <input id="authEmail" type="email" placeholder="Email Address" required />
+        <input id="authPassword" type="password" placeholder="Password (min 6 chars)" minlength="6" required />
+        <button type="submit" id="authSubmitBtn" class="btn btn-primary">ઈમેલથી લોગિન કરો</button>
+      </form>
+      <button type="button" class="btn btn-outline btn-sm" style="width:100%;margin-top:10px;" onclick="resetUserPassword()">Forgot Password? (Reset Link)</button>
+    </div>
+  </div>
+
+  <!-- Client Dashboard Modal -->
+  <div class="modal-overlay" id="dashboardModal" onclick="if(event.target===this) closeModal('dashboardModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('dashboardModal')">×</button>
+      <h3 style="color:var(--navy);">મારું એકાઉન્ટ</h3>
+      <p id="dashUserEmail" style="color:var(--blue);font-size:0.84rem;margin-bottom:14px;word-break:break-all;"></p>
+      <div class="tab-row">
+        <button id="dashTabInq" class="tab-btn active" onclick="setDashTab('inquiries')">📦 મારી ઈન્ક્વાયરી</button>
+        <button id="dashTabWish" class="tab-btn" onclick="setDashTab('wishlist')">❤️ સેવ કરેલા</button>
+      </div>
+      <div id="dashInquiries" class="form-grid"></div>
+      <div id="dashWishlist" class="form-grid" style="display:none;"></div>
+      <button class="btn btn-outline btn-sm" style="width:100%;margin-top:16px;" onclick="signOutUser()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase v10 Compat SDK + Shared Config -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+
+  <script>
+    const PW_LANGS = [
+      { code: "gu", label: "ગુજરાતી" }, { code: "en", label: "English" }, { code: "hi", label: "हिन्दी" },
+      { code: "mr", label: "मराठी" }, { code: "ta", label: "தமிழ்" }, { code: "te", label: "తెలుగు" },
+      { code: "bn", label: "বাংলা" }, { code: "kn", label: "ಕನ್ನಡ" }, { code: "pa", label: "ਪੰਜਾਬੀ" }
+    ];
+
+    const I18N = {
+      gu: {
+        urgency_text: "આ મહિનામાં માત્ર 3 નવા બિઝનેસ માટે ખાસ ડિસ્કાઉન્ટ ઉપલબ્ધ છે!", urgency_cta: "આજે જ સ્લોટ બુક કરો →",
+        nav_solutions: "સોલ્યુશન્સ", nav_why: "શા માટે?", nav_portfolio: "પોર્ટફોલિયો", nav_founder: "ફાઉન્ડર", nav_reviews: "રિવ્યુ", nav_contact: "સંપર્ક",
+        btn_signin: "સાઈન ઇન", hero_badge: "નાના વેપારથી એન્ટરપ્રાઇઝ સુધી • સરળ અને વિશ્વસનીય",
+        hero_title: 'એવી વેબસાઈટ જે સામાન્ય માણસને સમજાય અને <span>મોટા બિઝનેસમેનને પ્રભાવિત કરે.</span>',
+        hero_sub: "PocketWeb બનાવે છે ક્લીન, હાઈ-સ્પીડ અને 100% મોબાઈલ-ફ્રેન્ડલી વેબસાઈટ્સ — જે તમારા ગ્રાહકોનો વિશ્વાસ જીતીને WhatsApp પર સીધા ઓર્ડર લાવે છે.",
+        cta_wa: "WhatsApp પર વાત કરો", cta_portfolio: "અમારું કામ જુઓ",
+        sol_tag: "અમારી સેવાઓ", sol_title: "દરેક સ્તરના બિઝનેસ માટે ડિજિટલ સોલ્યુશન્સ",
+        sol_sub: "તમે નાની દુકાન ચલાવતા હોવ કે મોટી કંપની, અમારી સિસ્ટમ તમારી જરૂરિયાત મુજબ તૈયાર થાય છે.",
+        pf_tag: "અમારું કામ", pf_title: "લાઈવ ડિવાઇસ મોકઅપ પોર્ટફોલિયો",
+        pf_sub: "દરેક પ્રોજેક્ટ પર ક્લિક કરીને લાઈવ પ્રિવ્યુ જુઓ અથવા પસંદ આવે તો લાઈક/સેવ કરો.",
+        rev_title: "અમારા ગ્રાહકો શું કહે છે", contact_title: "તમારો પ્રોજેક્ટ શરૂ કરો",
+        btn_details: "વિગતો મેળવો →", btn_preview: "લાઈવ પ્રિવ્યુ"
+      },
+      en: {
+        urgency_text: "Special discount available for only 3 new businesses this month!", urgency_cta: "Reserve Slot →",
+        nav_solutions: "Solutions", nav_why: "Why Us?", nav_portfolio: "Portfolio", nav_founder: "Founder", nav_reviews: "Reviews", nav_contact: "Contact",
+        btn_signin: "Sign In", hero_badge: "From Local Businesses to Enterprises • Simple & Reliable",
+        hero_title: 'Websites Simple Enough for Anyone, <span>Built to Impress Business Leaders.</span>',
+        hero_sub: "PocketWeb builds clean, fast, 100% mobile-friendly websites designed to earn instant trust and turn visitors into WhatsApp inquiries.",
+        cta_wa: "Chat on WhatsApp", cta_portfolio: "View Our Work",
+        sol_tag: "OUR SOLUTIONS", sol_title: "Digital Solutions for Every Business Scale",
+        sol_sub: "From growing local shops to established enterprises, every system is tailored to your needs.",
+        pf_tag: "OUR WORK", pf_title: "Live Device Mockup Portfolio",
+        pf_sub: "Click any project for a live preview or like/save it to your account.",
+        rev_title: "What Our Clients Say", contact_title: "Start Your Project",
+        btn_details: "Get Details →", btn_preview: "Live Preview"
+      },
+      hi: {
+        urgency_text: "इस महीने केवल 3 नए व्यवसायों के लिए विशेष छूट!", urgency_cta: "स्लॉट बुक करें →",
+        nav_solutions: "सेवाएं", nav_why: "क्यों हम?", nav_portfolio: "पोर्टफोलियो", nav_founder: "फाउंडर", nav_reviews: "रिव्यू", nav_contact: "संपर्क",
+        btn_signin: "साइन इन", hero_title: 'ऐसी वेबसाइट जो सबको समझ आए और <span>बड़े बिज़नेस को प्रभावित करे।</span>',
+        cta_wa: "WhatsApp पर बात करें", cta_portfolio: "हमारा काम देखें", contact_title: "अपना प्रोजेक्ट शुरू करें", btn_preview: "लाइव प्रीव्यू"
+      },
+      mr: { urgency_text: "या महिन्यात फक्त 3 नवीन व्यवसायांसाठी सवलत!", btn_signin: "साइन इन", contact_title: "तुमचा प्रोजेक्ट सुरू करा" },
+      ta: { urgency_text: "இந்த மாதம் 3 புதிய வணிகங்களுக்கு சிறப்பு தள்ளுபடி!", btn_signin: "உள்நுழைக", contact_title: "உங்கள் திட்டத்தைத் தொடங்கவும்" },
+      te: { urgency_text: "ఈ నెలలో కేవలం 3 కొత్త వ్యాపారాలకు ప్రత్యేక తగ్గింపు!", btn_signin: "సైన్ ఇన్", contact_title: "మీ ప్రాజెక్ట్ ప్రారంభించండి" },
+      bn: { urgency_text: "এই মাসে মাত্র ৩টি নতুন ব্যবসার জন্য ছাড়!", btn_signin: "সাইন ইন", contact_title: "আপনার প্রজেক্ট শুরু করুন" },
+      kn: { urgency_text: "ಈ ತಿಂಗಳು 3 ಹೊಸ ವ್ಯವಹಾರಗಳಿಗೆ ವಿಶೇಷ ರಿಯಾಯಿತಿ!", btn_signin: "ಸೈನ್ ಇನ್", contact_title: "ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಪ್ರಾರಂಭಿಸಿ" },
+      pa: { urgency_text: "ਇਸ ਮਹੀਨੇ ਸਿਰਫ਼ 3 ਨਵੇਂ ਕਾਰੋਬਾਰਾਂ ਲਈ ਖਾਸ ਛੋਟ!", btn_signin: "ਸਾਈਨ ਇਨ", contact_title: "ਆਪਣਾ ਪ੍ਰੋਜੈਕਟ ਸ਼ੁਰੂ ਕਰੋ" }
+    };
+
+    let currentLang = localStorage.getItem("pw_lang") || "gu";
+    let allProjects = [...DEFAULT_PROJECTS];
+    let activeFilter = "All";
+    let currentUser = null;
+    let likedIds = new Set(JSON.parse(localStorage.getItem("pw_likes") || "[]"));
+    let selectedRating = 5;
+
+    function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || I18N.gu[k] || k; }
+    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function waUrl(text) { return `https://wa.me/${POCKETWEB_CONFIG.whatsappPrimary}?text=${encodeURIComponent(text)}`; }
+    function showToast(m) {
+      const el = document.getElementById("toast"); el.textContent = m; el.classList.add("show");
+      clearTimeout(window.__tt); window.__tt = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+    function showAuthAlert(msg, isSuccess = false) {
+      const box = document.getElementById("authAlert");
+      box.textContent = msg;
+      box.className = "auth-alert" + (isSuccess ? " auth-success" : "");
+      box.style.display = "block";
+    }
+    function hideAuthAlert() { document.getElementById("authAlert").style.display = "none"; }
+    function openModal(id) { hideAuthAlert(); document.getElementById(id)?.classList.add("open"); }
+    function closeModal(id) { document.getElementById(id)?.classList.remove("open"); }
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : "gu";
+      localStorage.setItem("pw_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const v = t(el.dataset.i18n);
+        if (v) el.innerHTML = v;
+      });
+      renderProjects();
+    }
+
+    function selectSolution(name) {
+      const sel = document.getElementById("leadService");
+      if (sel) sel.value = name;
+      const msg = document.getElementById("leadMsg");
+      if (msg) msg.value = `નમસ્તે Dax Chauhan (PocketWeb), મને "${name}" વિશે વધુ વિગતો જોઈએ છે.`;
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("leadName")?.focus(), 450);
+    }
+
+    async function loadProjects() {
+      if (pwDb) {
+        try {
+          const snap = await pwDb.collection("projects").get();
+          if (!snap.empty) allProjects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        } catch (_) {}
+      }
+      renderProjects();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("portfolioGrid");
+      const list = activeFilter === "All" ? allProjects : allProjects.filter(p => (p.category || "").toLowerCase() === activeFilter.toLowerCase());
+      grid.innerHTML = list.map(p => {
+        const color = p.accent || "#0f2942";
+        const liked = likedIds.has(p.id);
+        return `
+          <article class="card">
+            <div class="mockup-wrap">
+              <div class="laptop">
+                <div class="laptop-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                <div class="laptop-body" style="background:linear-gradient(135deg, ${esc(color)}, #0f172a);">
+                  <div style="font-size:0.62rem;opacity:0.85;letter-spacing:0.04em;">${esc(p.tag || p.category)}</div>
+                  <div style="font-size:1.05rem;font-weight:800;">${esc(p.title)}</div>
+                  <div style="font-size:0.64rem;opacity:0.8;">Desktop & Mobile Responsive</div>
+                </div>
+              </div>
+              <div class="phone">
+                <div class="phone-inner" style="background:linear-gradient(160deg, ${esc(color)}, #0f172a);">
+                  <span>PW</span>
+                  <span>Mobile Ready</span>
+                  <span>●</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <span class="cat-tag">${esc(p.category)}</span>
+              <div style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--text-muted);">
+                <span>👁 <strong id="v-${esc(p.id)}">${Number(p.views || 0)}</strong></span>
+                <button class="like-btn ${liked ? "liked" : ""}" onclick="toggleLike('${esc(p.id)}')">${liked ? "❤️" : "🤍"} ${Number(p.likes || 0)}</button>
+              </div>
+            </div>
+
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.description)}</p>
+            <div class="impact-box"><strong>ફાયદો:</strong> ${esc(p.impact || "ગ્રાહક વિશ્વાસ અને સીધી WhatsApp ઈન્ક્વાયરીમાં વધારો.")}</div>
+
+            <div class="action-row">
+              <button class="btn btn-primary btn-sm" onclick="openPreview('${esc(p.id)}')">${t("btn_preview")}</button>
+              ${p.liveUrl ? `<a class="btn btn-outline btn-sm" href="${esc(p.liveUrl)}" target="_blank" rel="noopener">Open ↗</a>` : ""}
+              <a class="btn btn-wa btn-sm" href="${waUrl('નમસ્તે, મને "' + p.title + '" જેવી વેબસાઈટ બનાવવી છે.')}" target="_blank" rel="noopener">WhatsApp</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleLike(id) {
+      const p = allProjects.find(x => x.id === id); if (!p) return;
+      const had = likedIds.has(id); const delta = had ? -1 : 1;
+      had ? likedIds.delete(id) : likedIds.add(id);
+      p.likes = Math.max(0, Number(p.likes || 0) + delta);
+      localStorage.setItem("pw_likes", JSON.stringify([...likedIds]));
+      renderProjects();
+      if (pwDb) {
+        pwDb.collection("projects").doc(id).update({ likes: firebase.firestore.FieldValue.increment(delta) }).catch(() => {});
+        if (currentUser) pwDb.collection("users").doc(currentUser.uid).set({
+          savedProjects: had ? firebase.firestore.FieldValue.arrayRemove(id) : firebase.firestore.FieldValue.arrayUnion(id)
+        }, { merge: true }).catch(() => {});
+      }
+      showToast(had ? "વિશલિસ્ટમાંથી દૂર કર્યું." : "❤️ લાઈક & સેવ થઈ ગયું!");
+    }
+
+    function openPreview(id) {
+      const p = allProjects.find(x => x.id === id); if (!p) return;
+      p.views = Number(p.views || 0) + 1;
+      const v = document.getElementById("v-" + id); if (v) v.textContent = p.views;
+      if (pwDb) pwDb.collection("projects").doc(id).update({ views: firebase.firestore.FieldValue.increment(1) }).catch(() => {});
+
+      document.getElementById("previewTitle").textContent = p.title;
+      const ext = document.getElementById("previewExt");
+      const frame = document.getElementById("previewFrame");
+      const fb = document.getElementById("previewFallback");
+      if (p.liveUrl) {
+        ext.href = p.liveUrl; ext.style.display = "inline-flex";
+        frame.src = p.liveUrl; frame.style.display = "block"; fb.style.display = "none";
+      } else {
+        ext.style.display = "none"; frame.src = "about:blank"; frame.style.display = "none"; fb.style.display = "flex";
+        fb.innerHTML = `<div><h3 style="color:var(--navy);margin-bottom:8px;">${esc(p.title)}</h3><p style="color:var(--text-secondary);max-width:420px;margin-bottom:14px;">${esc(p.description)}</p><a class="btn btn-wa btn-sm" href="${waUrl('લાઈવ ડેમો જોઈએ છે: ' + p.title)}" target="_blank" rel="noopener">WhatsApp પર ડેમો માંગો</a></div>`;
+      }
+      setPreviewMode("desktop"); openModal("previewModal");
+    }
+
+    function setPreviewMode(mode) {
+      const sh = document.getElementById("previewShell");
+      sh.className = "preview-shell" + (mode === "desktop" ? "" : " " + mode);
+      document.querySelectorAll(".vp-btn").forEach(b => b.classList.toggle("active", b.dataset.vp === mode));
+    }
+
+    async function loadReviews() {
+      let revs = [...DEFAULT_REVIEWS];
+      if (pwDb) {
+        try {
+          const snap = await pwDb.collection("reviews").orderBy("createdAt", "desc").limit(12).get();
+          if (!snap.empty) {
+            const fetched = snap.docs.map(d => d.data()).filter(r => r.approved !== false);
+            if (fetched.length) revs = fetched;
+          }
+        } catch (_) {}
+      }
+      document.getElementById("reviewsGrid").innerHTML = revs.map(r => `
+        <div class="card">
+          <div class="stars">${"★".repeat(Math.min(5, Math.max(1, Number(r.rating || 5))))}</div>
+          <p>"${esc(r.comment)}"</p>
+          <strong style="color:var(--navy);">${esc(r.name)}</strong>
+          <span style="font-size:0.8rem;color:var(--text-muted);">${esc(r.business || "Verified Client")}</span>
+        </div>
+      `).join("");
+    }
+
+    // ===== BULLETPROOF FIREBASE AUTH =====
+    function setAuthMode(m) {
+      hideAuthAlert();
+      document.getElementById("authMode").value = m;
+      document.getElementById("tabLogin").classList.toggle("active", m === "login");
+      document.getElementById("tabSignup").classList.toggle("active", m === "signup");
+      document.getElementById("authSubmitBtn").textContent = m === "signup" ? "નવું એકાઉન્ટ બનાવો" : "ઈમેલથી લોગિન કરો";
+    }
+
+    async function googleSignIn() {
+      hideAuthAlert();
+      if (!pwAuth) return showAuthAlert(pwFirebaseInitError || "Firebase Auth લોડ નથી.");
+      const provider = new firebase.auth.GoogleAuthProvider();
+      try {
+        await pwAuth.signInWithPopup(provider);
+        closeModal("authModal");
+        showToast("✅ Google થી સફળતાપૂર્વક લોગિન થઈ ગયું!");
+      } catch (err) {
+        if (err && err.code === "auth/popup-blocked") {
+          try {
+            showAuthAlert("પોપઅપ બ્લોક થયું હોવાથી Redirect થી Google લોગિન શરૂ થઈ રહ્યું છે...", true);
+            await pwAuth.signInWithRedirect(provider);
+            return;
+          } catch (rErr) {
+            showAuthAlert(getFriendlyAuthError(rErr));
+            return;
+          }
+        }
+        showAuthAlert(getFriendlyAuthError(err));
+      }
+    }
+
+    async function resetUserPassword() {
+      hideAuthAlert();
+      if (!pwAuth) return showAuthAlert("Firebase Auth લોડ નથી.");
+      const email = document.getElementById("authEmail").value.trim();
+      if (!email) return showAuthAlert("પહેલા ઉપર તમારું Email Address લખો, પછી Reset પર ક્લિક કરો.");
+      try {
+        await pwAuth.sendPasswordResetEmail(email);
+        showAuthAlert("✅ પાસવર્ડ રીસેટ લિંક તમારા ઈમેલ પર મોકલી દીધી છે.", true);
+      } catch (err) {
+        showAuthAlert(getFriendlyAuthError(err));
+      }
+    }
+
+    function setDashTab(tab) {
+      document.getElementById("dashTabInq").classList.toggle("active", tab === "inquiries");
+      document.getElementById("dashTabWish").classList.toggle("active", tab === "wishlist");
+      document.getElementById("dashInquiries").style.display = tab === "inquiries" ? "grid" : "none";
+      document.getElementById("dashWishlist").style.display = tab === "wishlist" ? "grid" : "none";
+    }
+
+    async function signOutUser() {
+      if (pwAuth) await pwAuth.signOut();
+      closeModal("dashboardModal");
+      showToast("તમે સાઈન આઉટ થઈ ગયા.");
+    }
+
+    async function loadDashboard() {
+      if (!currentUser) return;
+      document.getElementById("dashUserEmail").textContent = currentUser.email;
+      const saved = allProjects.filter(p => likedIds.has(p.id));
+      document.getElementById("dashWishlist").innerHTML = saved.length
+        ? saved.map(p => `<div class="dash-item"><strong>${esc(p.title)}</strong> (${esc(p.category)})</div>`).join("")
+        : `<div class="dash-item" style="color:var(--text-muted);">હજી કોઈ પ્રોજેક્ટ સેવ કર્યો નથી.</div>`;
+
+      if (pwDb) {
+        try {
+          const snap = await pwDb.collection("inquiries").where("userUid", "==", currentUser.uid).get();
+          document.getElementById("dashInquiries").innerHTML = snap.empty
+            ? `<div class="dash-item" style="color:var(--text-muted);">તમારી હજી કોઈ ઈન્ક્વાયરી નથી.</div>`
+            : snap.docs.map(d => {
+                const i = d.data();
+                const st = (i.status || "Pending").toLowerCase();
+                const cls = st === "completed" ? "status-completed" : st === "in progress" ? "status-progress" : "status-pending";
+                return `<div class="dash-item"><div style="display:flex;justify-content:space-between;gap:8px;"><strong>${esc(i.service)}</strong><span class="status-pill ${cls}">${esc(i.status || "Pending")}</span></div><div style="color:var(--text-secondary);font-size:0.82rem;margin-top:4px;">${esc(i.message)}</div></div>`;
+              }).join("");
+        } catch (err) {
+          document.getElementById("dashInquiries").innerHTML = `<div class="dash-item">${esc(err.message)}</div>`;
+        }
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const sel = document.getElementById("langSelect");
+      sel.innerHTML = PW_LANGS.map(l => `<option value="${l.code}">${l.label}</option>`).join("");
+      sel.value = currentLang;
+      sel.onchange = e => applyLang(e.target.value);
+      applyLang(currentLang);
+
+      document.getElementById("menuBtn").onclick = () => document.getElementById("navLinks").classList.toggle("open");
+      document.querySelectorAll("#navLinks a").forEach(a => a.onclick = () => document.getElementById("navLinks").classList.remove("open"));
+
+      document.querySelectorAll(".filter-btn").forEach(b => b.onclick = () => {
+        document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active"); activeFilter = b.dataset.filter; renderProjects();
+      });
+
+      document.querySelectorAll("#starPicker span").forEach(s => s.onclick = () => {
+        selectedRating = Number(s.dataset.star);
+        document.querySelectorAll("#starPicker span").forEach(x => x.classList.toggle("active", Number(x.dataset.star) <= selectedRating));
+      });
+
+      document.getElementById("leadForm").onsubmit = async e => {
+        e.preventDefault();
+        const name = document.getElementById("leadName").value.trim();
+        const phone = document.getElementById("leadPhone").value.trim();
+        const business = document.getElementById("leadBiz").value.trim();
+        const service = document.getElementById("leadService").value;
+        const message = document.getElementById("leadMsg").value.trim();
+        if (pwDb) {
+          pwDb.collection("inquiries").add({
+            name, phone, business: business || "-", service, message,
+            status: "Pending", userUid: currentUser ? currentUser.uid : null,
+            userEmail: currentUser ? currentUser.email : null, createdAt: new Date().toISOString()
+          }).catch(() => {});
+        }
+        const txt = `*PocketWeb - New Inquiry*\n• નામ: ${name}\n• WhatsApp: ${phone}\n• બિઝનેસ: ${business || "-"}\n• સર્વિસ: ${service}\n• મેસેજ: ${message}`;
+        showToast("ઈન્ક્વાયરી સેવ થઈ ગઈ! WhatsApp ખુલી રહ્યું છે...");
+        window.open(waUrl(txt), "_blank", "noopener");
+        e.target.reset();
+      };
+
+      document.getElementById("emailAuthForm").onsubmit = async e => {
+        e.preventDefault();
+        hideAuthAlert();
+        if (!pwAuth) return showAuthAlert(pwFirebaseInitError || "Firebase Auth લોડ નથી.");
+        const email = document.getElementById("authEmail").value.trim();
+        const pass = document.getElementById("authPassword").value;
+        const mode = document.getElementById("authMode").value;
+        try {
+          if (mode === "signup") await pwAuth.createUserWithEmailAndPassword(email, pass);
+          else await pwAuth.signInWithEmailAndPassword(email, pass);
+          closeModal("authModal");
+          showToast("✅ સફળતાપૂર્વક લોગિન થઈ ગયું!");
+        } catch (err) {
+          showAuthAlert(getFriendlyAuthError(err));
+        }
+      };
+
+      document.getElementById("reviewForm").onsubmit = async e => {
+        e.preventDefault();
+        if (!currentUser || !pwDb) return openModal("authModal");
+        try {
+          await pwDb.collection("reviews").add({
+            uid: currentUser.uid,
+            name: currentUser.displayName || currentUser.email.split("@")[0],
+            business: document.getElementById("revBiz").value.trim() || "PocketWeb Client",
+            rating: selectedRating,
+            comment: document.getElementById("revComment").value.trim(),
+            approved: true,
+            createdAt: new Date().toISOString()
+          });
+          e.target.reset();
+          showToast("✅ તમારો રિવ્યુ સેવ થઈ ગયો!");
+          loadReviews();
+        } catch (err) {
+          showToast("રિવ્યુ ભૂલ: " + err.message);
+        }
+      };
+
+      if (pwAuth) {
+        pwAuth.getRedirectResult().catch(err => {
+          if (err && err.code) {
+            openModal("authModal");
+            showAuthAlert(getFriendlyAuthError(err));
+          }
+        });
+        pwAuth.onAuthStateChanged(u => {
+          currentUser = u;
+          const btn = document.getElementById("authNavBtn");
+          document.getElementById("reviewLoginGate").style.display = u ? "none" : "block";
+          document.getElementById("reviewForm").style.display = u ? "grid" : "none";
+          if (u) {
+            const nm = u.displayName || u.email.split("@")[0];
+            btn.className = "user-chip";
+            btn.innerHTML = `<span class="user-avatar">${esc(nm[0].toUpperCase())}</span><span>${esc(nm.split(" ")[0])}</span>`;
+            btn.onclick = () => { loadDashboard(); openModal("dashboardModal"); };
+          } else {
+            btn.className = "btn btn-primary btn-sm";
+            btn.textContent = t("btn_signin");
+            btn.onclick = () => openModal("authModal");
+          }
+        });
+      }
+
+      loadProjects();
+      loadReviews();
+    });
+  </script>
+</body>
+</html>
